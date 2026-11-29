@@ -324,6 +324,10 @@
             {
               "image": "images/a062.png",
               "cost": 103
+            },
+            {
+              "image": "images/a063.png",
+              "cost": 85
             }
           ]
         },
@@ -856,6 +860,10 @@
             {
               "image": "images/a062.png",
               "cost": 103
+            },
+            {
+              "image": "images/a063.png",
+              "cost": 85
             }
           ]
         },
