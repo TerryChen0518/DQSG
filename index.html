@@ -382,23 +382,29 @@ const DATA_VERSION_URL =
 	"https://api.github.com/repos/TerryChen0518/DQSG/commits?path=data%2Fpanels.json&per_page=1&sha=main";
 
 async function loadPanelData() {
-	const versionResponse = await fetch(DATA_VERSION_URL, {
-		cache: "no-store",
+	let version = null;
+
+	// 版本查詢失敗時不阻止頁面載入,改用原始 JSON 網址重新驗證快取。
+	try {
+		const versionResponse = await fetch(DATA_VERSION_URL, {
+			cache: "no-store",
+		});
+		if (versionResponse.ok) {
+			const commits = await versionResponse.json();
+			if (Array.isArray(commits) && commits.length > 0 && commits[0].sha) {
+				version = commits[0].sha;
+			}
+		}
+	} catch (error) {
+		console.warn("無法取得 panels.json 版本資訊,改用一般方式載入資料。", error);
+	}
+
+	const dataUrl = version
+		? DATA_URL + "?v=" + encodeURIComponent(version)
+		: DATA_URL;
+	const response = await fetch(dataUrl, {
+		cache: version ? "default" : "no-cache",
 	});
-	if (!versionResponse.ok) {
-		throw new Error("無法取得資料版本(HTTP " + versionResponse.status + ")");
-	}
-
-	const commits = await versionResponse.json();
-	if (!Array.isArray(commits) || commits.length === 0 || !commits[0].sha) {
-		throw new Error("找不到 panels.json 的版本資訊");
-	}
-
-	const version = commits[0].sha;
-	const response = await fetch(
-		DATA_URL + "?v=" + encodeURIComponent(version),
-		{ cache: "default" }
-	);
 	if (!response.ok) throw new Error("HTTP " + response.status);
 	return await response.json();
 }
