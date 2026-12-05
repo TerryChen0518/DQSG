@@ -66,6 +66,10 @@
             {
               "image": "images/a061.png",
               "cost": 95
+            },
+            {
+              "image": "images/a074.png",
+              "cost": 99
             }
           ]
         },
@@ -108,6 +112,11 @@
             {
               "image": "images/a045.png",
               "cost": 100
+            }
+			,
+            {
+              "image": "images/064.png",
+              "cost": 90
             }
           ]
         },
@@ -386,6 +395,10 @@
             {
               "image": "images/a061.png",
               "cost": 95
+            },
+            {
+              "image": "images/a074.png",
+              "cost": 99
             }
           ]
         },
@@ -602,6 +615,14 @@
             {
               "image": "images/a060.png",
               "cost": 90
+            },
+            {
+              "image": "images/061.png",
+              "cost": 70
+            },
+            {
+              "image": "images/065.png",
+              "cost": 70
             }
           ]
         },
@@ -910,6 +931,14 @@
             {
               "image": "images/a060.png",
               "cost": 90
+            },
+            {
+              "image": "images/061.png",
+              "cost": 70
+            },
+            {
+              "image": "images/065.png",
+              "cost": 70
             }
           ]
         },
