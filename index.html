@@ -375,11 +375,37 @@ function setupSwipe() {
 	document.addEventListener("touchcancel", () => { start = null; }, { passive: true });
 }
 
+// 以 panels.json 最近一次 Git commit SHA 作為版本號。
+// 每次開啟頁面都向 GitHub API 確認版本;資料網址帶入 SHA 後,
+// 只有 JSON 有更新時才會產生新的 URL,避免沿用瀏覽器舊快取。
+const DATA_VERSION_URL =
+	"https://api.github.com/repos/TerryChen0518/DQSG/commits?path=data%2Fpanels.json&per_page=1&sha=main";
+
+async function loadPanelData() {
+	const versionResponse = await fetch(DATA_VERSION_URL, {
+		cache: "no-store",
+	});
+	if (!versionResponse.ok) {
+		throw new Error("無法取得資料版本(HTTP " + versionResponse.status + ")");
+	}
+
+	const commits = await versionResponse.json();
+	if (!Array.isArray(commits) || commits.length === 0 || !commits[0].sha) {
+		throw new Error("找不到 panels.json 的版本資訊");
+	}
+
+	const version = commits[0].sha;
+	const response = await fetch(
+		DATA_URL + "?v=" + encodeURIComponent(version),
+		{ cache: "default" }
+	);
+	if (!response.ok) throw new Error("HTTP " + response.status);
+	return await response.json();
+}
+
 async function init() {
 	try {
-		const response = await fetch(DATA_URL);
-		if (!response.ok) throw new Error("HTTP " + response.status);
-		data = await response.json();
+		data = await loadPanelData();
 	} catch (error) {
 		els.error.textContent = "無法載入資料(" + error.message + ")。請透過網頁伺服器開啟(例如 GitHub Pages 或 npx serve),直接雙擊檔案無法讀取 JSON。";
 		els.error.hidden = false;
